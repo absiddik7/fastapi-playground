@@ -37,5 +37,5 @@ Start the development server using `uvicorn`:
 uvicorn app.main:app --reload
 ```
 
-Your API documentation will be available at [http://localhost:8000/docs](http://localhost:8000/docs).
+Your API documentation (Swagger UI) will be available at [http://localhost:8000/docs](http://localhost:8000/docs).
 health check is available at [http://localhost:8000/health](http://localhost:8000/health).
