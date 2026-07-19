@@ -11,8 +11,8 @@ router = APIRouter(
 )
 
 @router.get("/", response_model=list[UserResponse])
-def get_user():
-    return get_all_users()
+def get_user(db: Session = Depends(get_db)):
+    return get_all_users(db)
 
 
 @router.post("/", response_model=UserResponse)
