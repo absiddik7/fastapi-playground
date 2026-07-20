@@ -9,3 +9,6 @@ passlib[bcrypt]>=1.7.4
 typing-extensions>=4.10.0
 psycopg[binary]
 python-dotenv
+python-multipart
+alembic
+bcrypt

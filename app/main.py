@@ -8,7 +8,6 @@ from app.exceptions import register_exception_handlers
 import app.models.user
 
 setup_logging()
-Base.metadata.create_all(bind=engine)
 
 
 app = FastAPI(

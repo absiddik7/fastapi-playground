@@ -3,6 +3,7 @@ from app.models.user import User
 from sqlalchemy.orm import Session
 from app.schemas.user import UserCreate
 from app.exceptions import UserAlreadyExistsException
+from app.security import get_password_hash
 
 logger = logging.getLogger(__name__)
 
@@ -25,6 +26,7 @@ def create_user(db: Session, user_data: UserCreate):
     user = User(
         name=user_data.name,
         email=user_data.email,
+        hashed_password=get_password_hash(user_data.password)
     )
     db.add(user)
     db.commit()
