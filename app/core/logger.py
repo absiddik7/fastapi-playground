@@ -1,0 +1,22 @@
+import logging
+import sys
+from app.core.config import settings
+
+def setup_logging():
+    """Configure basic logging for the application."""
+    log_level = getattr(logging, settings.LOG_LEVEL.upper(), logging.INFO)
+    
+    # Configure the root logger
+    logging.basicConfig(
+        level=log_level,
+        format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+        handlers=[
+            logging.StreamHandler(sys.stdout)
+        ]
+    )
+
+    # Disable overly verbose loggers (e.g., from passlib, sqlalchemy) if needed
+    # logging.getLogger("sqlalchemy.engine").setLevel(logging.WARNING)
+    
+    logger = logging.getLogger(__name__)
+    logger.info("Logging is configured.")
