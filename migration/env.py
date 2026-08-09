@@ -7,7 +7,8 @@ from alembic import context
 
 from app.core.config import settings
 from app.database.database import Base
-import app.models.user 
+import app.models
+
 
 config = context.config
 
